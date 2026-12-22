@@ -124,9 +124,10 @@ $text-hero: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
   }
 }
 
-// The full set (white, centred) and the parts (grey, four cards): equal
-// padding and one content width, so the two read as one page.
+// The full set (white, centred), A³ Tunes (white, four steps) and the parts
+// (grey, cards): equal padding and one content width, so they read as one page.
 #system,
+#tunes,
 #parts {
   min-height: auto;
   padding: $section-padding 1.5 * $space;
@@ -154,7 +155,11 @@ $text-hero: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
       background-color: colors.$green;
     }
   }
+}
 
+// Picture links fill their frame; the Tunes section keeps its buttons.
+#system,
+#parts {
   a {
     display: block;
     text-decoration: none;
@@ -202,6 +207,169 @@ $text-hero: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
       line-height: 1.6;
       color: colors.$muted;
       text-wrap: pretty;
+    }
+  }
+}
+
+// Four steps in a row, each a picture in the cards' 3:4 frame over its text.
+#tunes {
+  .lead {
+    margin: -1 * $space 0 2.5 * $space;
+    max-width: 58ch;
+    font-size: clamp(1.0625rem, 1rem + 0.3vw, $text-title);
+    line-height: 1.55;
+
+    strong {
+      color: colors.$green-dark;
+    }
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5 * $space;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @media (max-width: 900px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2 * $space 1.5 * $space;
+    }
+
+    // One column: the picture beside its text, so a step stays one screen.
+    @include breakpoints.small {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 400px;
+      margin: 0 auto;
+    }
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    overflow: hidden;
+    border-radius: $radius;
+    background-color: #fff;
+    box-shadow: $shadow;
+
+    @include breakpoints.small {
+      flex-direction: row;
+    }
+  }
+
+  .step-frame {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background-color: colors.$black;
+
+    @include breakpoints.small {
+      flex: 0 0 38%;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      object-fit: cover;
+    }
+  }
+
+  .step-number {
+    position: absolute;
+    top: 0.75 * $space;
+    left: 0.75 * $space;
+    display: grid;
+    place-items: center;
+    width: 2.25em;
+    height: 2.25em;
+    border-radius: 50%;
+    background-color: colors.$green;
+    color: colors.$black;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .step-body {
+    padding: 1.25 * $space 1.25 * $space 1.5 * $space;
+
+    @include breakpoints.small {
+      padding: $space;
+    }
+
+    h3 {
+      margin: 0 0 0.4 * $space;
+      max-width: none;
+      font-size: $text-title;
+      line-height: 1.3;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: colors.$muted;
+    }
+  }
+
+  .tunes-after {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 1.5 * $space;
+    margin-top: 2.5 * $space;
+
+    @media (max-width: 900px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .tunes-box {
+    padding: 1.25 * $space 1.5 * $space;
+    border-radius: $radius;
+    background-color: colors.$grey;
+
+    h3 {
+      margin: 0 0 0.4 * $space;
+      font-size: 1.0625rem;
+    }
+
+    p {
+      margin: 0;
+      max-width: 62ch;
+      line-height: 1.55;
+    }
+  }
+
+  .tunes-box--dark {
+    background-color: colors.$black;
+    color: colors.$white;
+
+    h3 {
+      color: colors.$green;
+    }
+  }
+
+  .tunes-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75 * $space;
+    margin-top: $space;
+  }
+
+  .credits {
+    max-width: none;
+    margin: 2 * $space 0 0;
+    padding-top: 1.25 * $space;
+    border-top: 1px solid rgba(colors.$black, 0.15);
+    font-size: 0.9375rem;
+    color: colors.$muted;
+
+    strong {
+      color: colors.$black;
     }
   }
 }
