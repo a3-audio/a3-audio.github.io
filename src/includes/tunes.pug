@@ -1,5 +1,5 @@
 //- From a stereo track to a 3D set: what A³ Tunes does, in four steps. The
-//- pictures share the cards' 3:4 frame. Uses userDoc from system.pug.
+//- pictures are 16:10 notebook screenshots. Uses userDoc from system.pug.
 mixin step(number, img, alt, title)
   li.step
     .step-frame
@@ -20,20 +20,20 @@ section#tunes.light
       | on your headphones, in the booth and on the main speakers.
 
     ol.steps
-      +step(1, './img/a3-tunes-step-1.jpg', 'The A³ Tunes library with a stereo track being dropped in', 'Drop a stereo track')
+      +step(1, './img/a3-tunes-step-1.jpg', 'The A³ Tunes library on a notebook, a stereo track dropped in and separating, a second set on deck B', 'Drop a stereo track')
         | Drag a track, or a whole folder, onto the Tunes window. Each track goes
         | once to your separation server.
 
-      +step(2, './img/a3-tunes-step-2.jpg', 'A³ Tunes with two decks, one set still waiting for its stems', 'Play it, the stems follow')
+      +step(2, './img/a3-tunes-step-2.jpg', 'A³ Tunes with a track loaded in each of the two decks', 'Play it, the stems follow')
         | The set is in the library and plays as soon as the beat grid is back.
         | Its four stems (low, tops, music, vocals) are added when they are ready.
 
-      +step(3, './img/a3-tunes-step-3.jpg', 'The 3D page of A³ Tunes with events on the four stems', 'Grid, key, cues and 3D events')
+      +step(3, './img/a3-tunes-step-3.jpg', 'The 3D page of A³ Tunes with events on the four stems of deck A', 'Grid, key, cues and 3D events')
         | Tunes sets the beat grid, the key and hot cues, and places 3D events on
         | each stem from the music: the height follows its brightness. Edit them by
         | hand and give the ones you like a thumbs-up.
 
-      +step(4, './img/a3-tunes-step-4.jpg', 'The OUTPUT settings of A³ Tunes with MAIN, BOOTH and PHONES', 'Play it on main, booth and phones')
+      +step(4, './img/a3-tunes-step-4.jpg', 'The OUTPUT settings of A³ Tunes, page MAIN, with the page tree for BOOTH and PHONES', 'Play it on main, booth and phones')
         | MAIN and BOOTH each decode the 3D sound for their own speaker layout,
         | PHONES plays it binaural. Then the set goes on to StemDeck.
 

@@ -211,7 +211,7 @@ $text-hero: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
   }
 }
 
-// Four steps in a row, each a picture in the cards' 3:4 frame over its text.
+// Four steps, two by two, each a 16:10 notebook screenshot over its text.
 #tunes {
   .lead {
     margin: -1 * $space 0 2.5 * $space;
@@ -226,23 +226,17 @@ $text-hero: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
 
   .steps {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.5 * $space;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2 * $space;
     max-width: none;
     margin: 0;
     padding: 0;
     list-style: none;
 
+    // One column: the picture full width over its text.
     @media (max-width: 900px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 2 * $space 1.5 * $space;
-    }
-
-    // One column: the picture beside its text, so a step stays one screen.
-    @include breakpoints.small {
       grid-template-columns: minmax(0, 1fr);
-      max-width: 400px;
-      margin: 0 auto;
+      gap: 1.5 * $space;
     }
   }
 
@@ -254,35 +248,28 @@ $text-hero: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
     border-radius: $radius;
     background-color: #fff;
     box-shadow: $shadow;
-
-    @include breakpoints.small {
-      flex-direction: row;
-    }
   }
 
   .step-frame {
     position: relative;
-    aspect-ratio: 3 / 4;
-    overflow: hidden;
+    aspect-ratio: 16 / 10;
     background-color: colors.$black;
-
-    @include breakpoints.small {
-      flex: 0 0 38%;
-    }
 
     img {
       display: block;
       width: 100%;
-      height: 100%;
-      max-width: none;
-      object-fit: cover;
+      height: auto;
+      max-width: 100%;
+      aspect-ratio: 16 / 10;
     }
   }
 
   .step-number {
+    // Sits just under the picture, so it never covers the screenshot.
     position: absolute;
-    top: 0.75 * $space;
-    left: 0.75 * $space;
+    bottom: 0;
+    left: 1.25 * $space;
+    transform: translateY(calc(100% + 0.5 * #{$space}));
     display: grid;
     place-items: center;
     width: 2.25em;
@@ -295,11 +282,7 @@ $text-hero: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
   }
 
   .step-body {
-    padding: 1.25 * $space 1.25 * $space 1.5 * $space;
-
-    @include breakpoints.small {
-      padding: $space;
-    }
+    padding: 3.5 * $space 1.25 * $space 1.5 * $space;
 
     h3 {
       margin: 0 0 0.4 * $space;
@@ -430,7 +413,7 @@ $text-hero: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
 
   .part-body {
     flex: 1;
-    padding: 1.25 * $space 1.25 * $space 1.5 * $space;
+    padding: 3.5 * $space 1.25 * $space 1.5 * $space;
 
     h3 {
       margin: 0;
